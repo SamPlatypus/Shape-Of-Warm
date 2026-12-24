@@ -1,4 +1,5 @@
 import type { RunStats } from '../game/types';
+import { PWAInstallButton } from './PWAInstallButton';
 
 function formatTime(sec: number): string {
   const m = Math.floor(sec / 60);
@@ -83,6 +84,7 @@ export function PauseModal({
               Title
             </button>
           </div>
+          <PWAInstallButton className="w-full" />
         </div>
       </div>
     </div>

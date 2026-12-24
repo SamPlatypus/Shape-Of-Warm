@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import titleBgUrl from './assets/images/title_bg_1798050091337.jpg';
 import { OutcomeModal, PauseModal } from './components/GameModals';
 import {
   CoherenceSocket,
@@ -7,12 +8,12 @@ import {
   RestartIcon,
   SanctuaryIcon,
 } from './components/HudIcons';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { TitleEmblem } from './components/TitleEmblem';
 import { ShapeOfWarmEngine } from './game/engine';
 import { CHAPTERS, MAX_COHERENCE } from './game/rules';
 import type { HudSnapshot, RunStats } from './game/types';
-
-const TITLE_BG_SRC = '/src/assets/images/title_bg_1798050091337.jpg';
 
 const INITIAL_HUD: HudSnapshot = {
   phase: 'title',
@@ -136,7 +137,7 @@ export default function App() {
           {/* Bespoke 16:9 tapestry key-art backdrop */}
           {!titleImgBroken && (
             <img
-              src={TITLE_BG_SRC}
+              src={titleBgUrl}
               alt="Woven celestial gold spiral tapestry drifting in deep twilight indigo mist"
               referrerPolicy="no-referrer"
               onError={() => {
@@ -161,14 +162,17 @@ export default function App() {
               <TitleEmblem />
 
               <div className="flex flex-col items-start gap-4 w-full">
-                <button
-                  type="button"
-                  data-start="true"
-                  onClick={() => handleStart(selectedStartChapter)}
-                  className="px-9 py-3 rounded-lg bg-[#E8985E] hover:bg-[#F2AC74] text-[#0B1318] font-semibold text-base tracking-[0.01em] transition-colors shadow-lg cursor-pointer whitespace-nowrap"
-                >
-                  Play
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    data-start="true"
+                    onClick={() => handleStart(selectedStartChapter)}
+                    className="px-9 py-3 rounded-lg bg-[#E8985E] hover:bg-[#F2AC74] text-[#0B1318] font-semibold text-base tracking-[0.01em] transition-colors shadow-lg cursor-pointer whitespace-nowrap"
+                  >
+                    Play
+                  </button>
+                  <PWAInstallButton />
+                </div>
 
                 {/* Chapter selector strip (locked beyond highest reached) */}
                 {hud.highestChapter > 0 && (
@@ -429,6 +433,8 @@ export default function App() {
           }}
         />
       )}
+      {/* Subtle offline connectivity notice */}
+      <OfflineIndicator />
     </main>
   );
 }
