@@ -1,0 +1,6 @@
+{
+  "name": "Shape of Warm",
+  "description": "Weave luminous cosmic tapestry loops around drifting heart seeds and geometric prisms, and hold The Pause to align constellations into resonant chords.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
